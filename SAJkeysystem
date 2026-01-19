@@ -1,0 +1,128 @@
+--// SERVICES
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local TeleportService = game:GetService("TeleportService")
+local HttpService = game:GetService("HttpService")
+local player = Players.LocalPlayer
+
+--------------------------------------------------
+-- 🔑 KEY SYSTEM GUI
+--------------------------------------------------
+local CORRECT_KEY = "SendoJoiner"
+
+local KeyGui = Instance.new("ScreenGui")
+KeyGui.Name = "SendoKeyGui"
+KeyGui.Parent = player:WaitForChild("PlayerGui")
+KeyGui.IgnoreGuiInset = true
+
+local KeyFrame = Instance.new("Frame")
+KeyFrame.Parent = KeyGui
+KeyFrame.Size = UDim2.new(0, 260, 0, 160)
+KeyFrame.Position = UDim2.fromScale(0.5, 0.5)
+KeyFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+KeyFrame.BackgroundColor3 = Color3.fromRGB(40,40,40)
+Instance.new("UICorner", KeyFrame).CornerRadius = UDim.new(0,6)
+
+local KeyTitle = Instance.new("TextLabel")
+KeyTitle.Parent = KeyFrame
+KeyTitle.Size = UDim2.new(1,0,0,40)
+KeyTitle.BackgroundTransparency = 1
+KeyTitle.Text = "Sendo Joiner"
+KeyTitle.Font = Enum.Font.GothamBold
+KeyTitle.TextSize = 18
+KeyTitle.TextColor3 = Color3.fromRGB(0,140,255)
+
+local KeyBox = Instance.new("TextBox")
+KeyBox.Parent = KeyFrame
+KeyBox.Size = UDim2.new(0,200,0,35)
+KeyBox.Position = UDim2.new(0.5,0,0.45,0)
+KeyBox.AnchorPoint = Vector2.new(0.5,0.5)
+KeyBox.PlaceholderText = "Enter Key"
+KeyBox.Text = ""
+KeyBox.Font = Enum.Font.Gotham
+KeyBox.TextSize = 14
+KeyBox.BackgroundColor3 = Color3.fromRGB(55,55,55)
+KeyBox.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", KeyBox).CornerRadius = UDim.new(0,4)
+
+local Submit = Instance.new("TextButton")
+Submit.Parent = KeyFrame
+Submit.Size = UDim2.new(0,120,0,35)
+Submit.Position = UDim2.new(0.5,0,0.75,0)
+Submit.AnchorPoint = Vector2.new(0.5,0.5)
+Submit.Text = "Unlock"
+Submit.Font = Enum.Font.GothamBold
+Submit.TextSize = 14
+Submit.BackgroundColor3 = Color3.fromRGB(0,120,255)
+Submit.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", Submit).CornerRadius = UDim.new(0,4)
+
+--------------------------------------------------
+-- 🚀 MAIN GUI FUNCTION
+--------------------------------------------------
+local function loadSendoJoiner()
+
+    local SendoJoiner = Instance.new("ScreenGui")
+    SendoJoiner.Name = "Sendo Joiner"
+    SendoJoiner.Parent = player.PlayerGui
+    SendoJoiner.IgnoreGuiInset = true
+
+    local Screen = Instance.new("Frame", SendoJoiner)
+    Screen.Size = UDim2.fromScale(1,1)
+    Screen.BackgroundTransparency = 1
+
+    local Main = Instance.new("Frame", Screen)
+    Main.Size = UDim2.new(0,165,0,220)
+    Main.AnchorPoint = Vector2.new(0.5,0.5)
+    Main.Position = UDim2.fromScale(0.5,0.5)
+    Main.BackgroundColor3 = Color3.fromRGB(45,45,45)
+    Instance.new("UICorner",Main).CornerRadius = UDim.new(0,3)
+
+    local Title = Instance.new("TextLabel", Main)
+    Title.Size = UDim2.new(1,0,0,40)
+    Title.BackgroundTransparency = 1
+    Title.Text = "Sendo Joiner"
+    Title.Font = Enum.Font.GothamBold
+    Title.TextSize = 14
+    Title.TextColor3 = Color3.fromRGB(0,132,255)
+
+    local function createButton(text, y)
+        local b = Instance.new("TextButton", Main)
+        b.Size = UDim2.new(0,148,0,27)
+        b.Position = UDim2.new(0.048,0,y,0)
+        b.BackgroundColor3 = Color3.fromRGB(66,66,66)
+        b.Text = text
+        b.Font = Enum.Font.GothamBold
+        b.TextSize = 14
+        b.TextColor3 = Color3.new(1,1,1)
+        Instance.new("UICorner",b).CornerRadius = UDim.new(0,3)
+        return b
+    end
+
+    local AutoJoin = createButton("Auto Join",0.25)
+    local Mps = createButton("MPS : 20M/s",0.40)
+    local WatermarkBtn = createButton("Watermark",0.55)
+
+    --------------------------------------------------
+    -- WATERMARK
+    --------------------------------------------------
+    local WaterMark = Instance.new("TextLabel", Screen)
+    WaterMark.Size = UDim2.new(0,300,0,40)
+    WaterMark.Position = UDim2.fromScale(0.5,0.02)
+    WaterMark.AnchorPoint = Vector2.new(0.5,0)
+    WaterMark.BackgroundTransparency = 1
+    WaterMark.Text = "Sendo Joiner | TikTok @Lxcco"
+    WaterMark.Font = Enum.Font.GothamBold
+    WaterMark.TextSize = 20
+    WaterMark.TextColor3 = Color3.fromRGB(0,140,255)
+
+    WatermarkBtn.MouseButton1Click:Connect(function()
+        WaterMark.Visible = not WaterMark.Visible
+    end)
+
+    --------------------------------------------------
+    -- MPS BUTTON
+    --------------------------------------------------
+    local mpsValues = {10,20,50,100,500}
+    local index = 2
+    Mps.MouseButto
